@@ -169,6 +169,8 @@ Controller 는 **MappingService 만** 주입받는다. BizService 를 직접 주
 
 **모든 `@Transactional` 은 `transactionManager` 를 명시한다(primary·테스트 스펙 포함)** — 데이터소스가 여럿이라 묵시는 primary 로 간다. 정본·근거·검출은 `.claude/rules/conventions.md` 「데이터베이스」 3.
 
+**JDBC SQL 은 `~JdbcRepository` 에만 둔다** — 형태는 실행 주체가 정한다(Spring Data JDBC 는 interface, `NamedParameterJdbcOperations` 는 `@Repository` class + 한정자). 정본은 `.claude/rules/conventions.md` 「데이터베이스」 4.
+
 **`@Async` 도 같은 프록시 규칙이다** — 같은 클래스 안 호출은 동기로 돈다. 비동기는 별도 빈으로 나눈다(`.claude/rules/conventions.md` 「데이터베이스」 3).
 
 **문자열 값을 갖는 Enum 은 `StringEnum` 인터페이스를 구현한다.** JPA 영속화는 `AbstractStringEnumConverter`, 역변환은 `StringEnumUtil.fromValue()` 를 쓴다. `name()` 을 DB 값으로 쓰지 않는다 — 이름을 바꾸면 데이터가 깨진다.
@@ -308,7 +310,7 @@ docker compose up -d
 
 **DataSource 빈은 반드시 명시적 이름을 갖는다**(`mainDataSource`·`subDataSource`). 이름 없는 `dataSource` 를 만들면 어느 스키마인지 알 수 없고 주입이 모호해진다.
 
-**primary 가 아닌 스키마의 JDBC 접근은 한정자를 붙인다.** `NamedParameterJdbcOperations` 를 한정자 없이 주입하면 @Primary(main) 가 들어온다 — `NoteJdbcRepository` 의 `@Qualifier("subNamedParameterJdbcOperations")` 가 예다. Spring Data JDBC 리포지토리는 `SubJdbcConfiguration` 의 `jdbcOperationsRef`·`dataAccessStrategyRef` 가 같은 일을 한다.
+**JDBC 접근은 primary 를 포함해 한정자를 붙인다.** `NamedParameterJdbcOperations` 를 한정자 없이 주입하면 @Primary(main) 가 들어온다 — 클래스 리포지토리 `NoteJdbcRepository`(sub)의 `@Qualifier("subNamedParameterJdbcOperations")` 가 예다. Spring Data JDBC 인터페이스 리포지토리는 `MainJdbcConfiguration`·`SubJdbcConfiguration` 의 `jdbcOperationsRef`·`dataAccessStrategyRef` 가 같은 일을 한다 — `ProductJdbcRepository`(main)가 예다.
 
 업무 테이블은 Flyway 로 관리하지 않는다. 정본은 `src/main/resources/db/manual/create-{main,sub}.sql` 이고, docker compose 초기화와 Testcontainers 가 같은 파일을 쓴다. 운영에서는 사람이 실행한다(재실행해도 기존 행을 지우지 않는다 — `ManualBusinessSchemaIntegrationTest`). 문자셋·콜레이션은 `utf8mb4` / `utf8mb4_0900_ai_ci` 다.
 

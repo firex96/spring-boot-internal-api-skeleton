@@ -120,7 +120,7 @@ This is a Spring Boot API skeleton project with a layered architecture designed 
 
 3. **Persistence Layer** (`persistence/`)
    - **JPA** (`persistence/jpa/`): Entities and repositories for standard CRUD operations
-   - **JDBC** (`persistence/jdbc/`): JDBC template for complex queries
+   - **JDBC** (`persistence/jdbc/`): `~JdbcRepository` for complex queries (shape: `.claude/rules/conventions.md` 「데이터베이스」 4)
    - Multi-datasource configuration supporting 2 MySQL schemas: main (@Primary), sub (each split read/write)
 
 4. **Cross-Cutting Concerns**
@@ -131,9 +131,9 @@ This is a Spring Boot API skeleton project with a layered architecture designed 
 
 ### Key Technical Decisions
 
-1. **Multi-Datasource Architecture**: The project is configured to work with 2 MySQL schemas (`main` @Primary, `sub`) simultaneously, each with its own configuration in `config/persistence/`. Non-primary JDBC access must be qualified (`subNamedParameterJdbcOperations`).
+1. **Multi-Datasource Architecture**: The project is configured to work with 2 MySQL schemas (`main` @Primary, `sub`) simultaneously, each with its own configuration in `config/persistence/`. JDBC access is qualified including the primary (`mainNamedParameterJdbcOperations`·`subNamedParameterJdbcOperations`); Spring Data JDBC repositories get the same through `jdbcOperationsRef`·`dataAccessStrategyRef`.
 
-2. **Dual Persistence Strategy**: Both JPA and JDBC Template are available. Use JPA for standard CRUD operations and JDBC Template for complex queries that are difficult to port.
+2. **Dual Persistence Strategy**: Both JPA and JDBC `~JdbcRepository` are available. Use JPA for standard CRUD operations and `~JdbcRepository` for complex queries that are difficult to port (shape: `.claude/rules/conventions.md` 「데이터베이스」 4).
 
 3. **MapStruct for Object Mapping**: All conversions between entities, DTOs, and models use MapStruct mappers. Note: Boolean fields with 'is' prefix won't map correctly.
 

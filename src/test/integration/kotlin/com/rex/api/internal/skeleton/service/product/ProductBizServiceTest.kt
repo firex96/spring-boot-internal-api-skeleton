@@ -23,7 +23,7 @@ import org.springframework.transaction.annotation.Transactional
 @ContextConfiguration(initializers = [TestcontainersConfiguration.Initializer::class])
 @ActiveProfiles("testcontainers")
 @Import(IntegrationTestConfiguration::class)
-@Transactional
+@Transactional(transactionManager = "mainTransactionManager")
 class ProductBizServiceTest(
     private val service: ProductBizService,
 ) : BehaviorSpec() {

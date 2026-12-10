@@ -27,7 +27,7 @@ import java.time.LocalDateTime
 @ContextConfiguration(initializers = [TestcontainersConfiguration.Initializer::class])
 @ActiveProfiles("testcontainers")
 @Import(IntegrationTestConfiguration::class)
-@Transactional
+@Transactional(transactionManager = "subTransactionManager")
 class NoteJpaEntityServiceIntegrationTest(
     private val service: NoteJpaEntityService,
 ) : BehaviorSpec({

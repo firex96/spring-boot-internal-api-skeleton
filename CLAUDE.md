@@ -177,7 +177,7 @@ This is a Spring Boot API skeleton project with a layered architecture designed 
 
 4. **Transaction Management**
    - `@Transactional(readOnly = true)` 클래스 레벨 기본, 변경 메서드만 `@Transactional`(메서드가 클래스를 덮는다)
-   - **모든 `@Transactional` 에 `transactionManager` 명시(primary `mainTransactionManager` 포함)** — 데이터소스가 여럿이라 묵시는 primary 로 간다
+   - **모든 `@Transactional` 에 `transactionManager` 명시(primary `mainTransactionManager`·테스트 스펙 포함)** — 데이터소스가 여럿이라 묵시는 primary 로 간다
    - 경계는 BizService·EntityService — MappingService·HTTP 클라이언트 서비스에는 붙이지 않는다
    - 정본 `.claude/rules/conventions.md` 「데이터베이스」 3, 검출 `TransactionManagerConventionTest`
    - `@Async` 는 같은 프록시 규칙 — 같은 클래스 안 호출은 동기. 비동기는 별도 빈(`ExampleAsyncProxyWorker`)으로. 검출 `AsyncSelfInvocationConventionTest`

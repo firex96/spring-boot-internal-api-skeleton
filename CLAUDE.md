@@ -85,6 +85,7 @@ SPRING_PROFILES_ACTIVE=aws AWS_SECRET_ID=… ./gradlew bootRun
    - Repository CRUD, Service 통합, Controller MockMvc 테스트
    - DB 연동이 필요한 테스트는 여기서 수행
    - 예: `ProductBizServiceTest`, `TestJpaRepositoryTest`, `AwsSecretsManagerProfileIntegrationTest`(LocalStack)
+   - 통합 스펙의 테스트 트랜잭션·`@MockkBean` 초기화는 최상위 컨테이너(`Given`·`Context`) 단위다 — 규칙은 [`.claude/rules/conventions.md`](.claude/rules/conventions.md) 「데이터베이스」 3
    - Spring 빈을 생성자 파라미터로 받는 스펙은 `SpringExtension` 이 주입한다 — Kotest 프로젝트 설정의 Spring 확장은 `SpringExtension` 하나다
 
 3. **E2E Test** (`src/test/e2e/`)

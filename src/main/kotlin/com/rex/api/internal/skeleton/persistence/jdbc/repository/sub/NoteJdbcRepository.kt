@@ -10,7 +10,7 @@ class NoteJdbcRepository(
     @param:Qualifier("subNamedParameterJdbcOperations")
     private val namedParameterJdbcOperations: NamedParameterJdbcOperations,
 ) {
-    fun findAllIdsByTitle(title: String): List<Long> = namedParameterJdbcOperations.queryForList(
+    fun findAllIdByTitle(title: String): List<Long> = namedParameterJdbcOperations.queryForList(
         """
 SELECT  nt.id
 FROM    note AS nt

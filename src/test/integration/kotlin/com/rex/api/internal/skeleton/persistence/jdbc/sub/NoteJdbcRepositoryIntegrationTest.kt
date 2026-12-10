@@ -39,15 +39,15 @@ class NoteJdbcRepositoryIntegrationTest(
         insertNote("$title-other")
 
         When("제목으로 조회하면") {
-            Then("findAllIdsByTitle 은 그 제목으로 넣은 ID 둘, countByTitle 은 2") {
-                repository.findAllIdsByTitle(title) shouldContainExactlyInAnyOrder ids
+            Then("findAllIdByTitle 은 그 제목으로 넣은 ID 둘, countByTitle 은 2") {
+                repository.findAllIdByTitle(title) shouldContainExactlyInAnyOrder ids
                 repository.countByTitle(title) shouldBe 2
             }
         }
 
         When("없는 제목으로 조회하면") {
             Then("빈 목록과 0") {
-                repository.findAllIdsByTitle("$title-absent").shouldBeEmpty()
+                repository.findAllIdByTitle("$title-absent").shouldBeEmpty()
                 repository.countByTitle("$title-absent") shouldBe 0
             }
         }

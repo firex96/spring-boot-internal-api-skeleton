@@ -11,8 +11,8 @@ class NoteJdbcEntityService(
     private val noteJdbcRepository: NoteJdbcRepository,
 ) {
     @CacheableNullSafe(value = ["NoteIdList"], key = "#title")
-    fun findAllIdsByTitle(title: String): List<Long> =
-        noteJdbcRepository.findAllIdsByTitle(title)
+    fun getAllIdByTitle(title: String): List<Long> =
+        noteJdbcRepository.findAllIdByTitle(title)
 
     fun countByTitle(title: String): Int =
         noteJdbcRepository.countByTitle(title)

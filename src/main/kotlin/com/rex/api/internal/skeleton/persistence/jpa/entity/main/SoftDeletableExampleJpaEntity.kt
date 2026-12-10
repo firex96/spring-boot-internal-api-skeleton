@@ -19,7 +19,7 @@ import java.time.LocalDateTime
 @Entity
 @Table(name = "soft_deletable_example")
 @SQLRestriction("deleted_at IS NULL")
-class SoftDeletableExampleEntity(
+class SoftDeletableExampleJpaEntity(
     @Column(name = "name", nullable = false)
     var name: String,
 ) : BaseAuditedEntity(),

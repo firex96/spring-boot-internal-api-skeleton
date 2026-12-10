@@ -76,10 +76,10 @@ base package 를 바꿀 때는 문자열 안의 FQN 도 함께 고친다 — `ME
 | 지울 것 | 함께 지워야 하는 테스트 |
 |---|---|
 | `Product*` (main 스키마 예제), `Note*` (sub 스키마 예제) | 같은 이름의 단위·통합·e2e 테스트, `context/product/ProductBuilder.kt` |
-| `persistence/jpa/entity/main/SoftDeletableExampleEntity.kt` | **`AuditingIntegrationTest` · `AuditorChainIntegrationTest` · `AuditorHeaderDistrustIntegrationTest` · `support/AuditProbeConfiguration.kt`** |
+| `persistence/jpa/entity/main/SoftDeletableExampleJpaEntity.kt` | **`AuditingIntegrationTest` · `AuditorChainIntegrationTest` · `AuditorHeaderDistrustIntegrationTest` · `support/AuditProbeConfiguration.kt`** |
 | `service/example/`, `client/example/` (비동기 프록시·WebClient 예제) | `service/example/`, `client/example/` 아래 테스트 |
 
-**샘플만 지우면 빌드가 깨진다.** `SoftDeletableExampleEntity` 는 감사 계약을 검증하는 통합 테스트 셋이 저장 대상으로 쓴다. 지울 거라면 그 테스트들의 저장 대상을 **프로젝트의 실제 감사 엔티티로 바꿔라** — 통째로 지우면 감사 계약을 아무도 검증하지 않게 된다. 예제를 지우고 나면 `db/manual/create-*.sql` 의 테이블도 정리한다.
+**샘플만 지우면 빌드가 깨진다.** `SoftDeletableExampleJpaEntity` 는 감사 계약을 검증하는 통합 테스트 셋이 저장 대상으로 쓴다. 지울 거라면 그 테스트들의 저장 대상을 **프로젝트의 실제 감사 엔티티로 바꿔라** — 통째로 지우면 감사 계약을 아무도 검증하지 않게 된다. 예제를 지우고 나면 `db/manual/create-*.sql` 의 테이블도 정리한다.
 
 ### 6. 뜨는지 확인한다
 
@@ -305,7 +305,7 @@ docker compose up -d
 
 | 스키마 | 설정 클래스 | 트랜잭션 매니저 | 예제 |
 |---|---|---|---|
-| `skeleton_main` (@Primary) | `config/persistence/Main{DataSource,Jpa,Jdbc}Configuration.kt` | `mainTransactionManager` | `Product`, `Test`, `SoftDeletableExampleEntity` |
+| `skeleton_main` (@Primary) | `config/persistence/Main{DataSource,Jpa,Jdbc}Configuration.kt` | `mainTransactionManager` | `Product`, `Test`, `SoftDeletableExampleJpaEntity` |
 | `skeleton_sub` | `config/persistence/Sub{DataSource,Jpa,Jdbc}Configuration.kt` | `subTransactionManager` | `Note` |
 
 **DataSource 빈은 반드시 명시적 이름을 갖는다**(`mainDataSource`·`subDataSource`). 이름 없는 `dataSource` 를 만들면 어느 스키마인지 알 수 없고 주입이 모호해진다.

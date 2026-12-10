@@ -85,6 +85,7 @@ SPRING_PROFILES_ACTIVE=aws AWS_SECRET_ID=… ./gradlew bootRun
    - Repository CRUD, Service 통합, Controller MockMvc 테스트
    - DB 연동이 필요한 테스트는 여기서 수행
    - 예: `ProductBizServiceTest`, `TestJpaRepositoryTest`, `AwsSecretsManagerProfileIntegrationTest`(LocalStack)
+   - Spring 빈을 생성자 파라미터로 받는 스펙은 `SpringExtension` 이 주입한다 — Kotest 프로젝트 설정의 Spring 확장은 `SpringExtension` 하나다
 
 3. **E2E Test** (`src/test/e2e/`)
    - `@SpringBootTest(webEnvironment = RANDOM_PORT)`, `TestRestTemplate` 사용
@@ -95,7 +96,7 @@ SPRING_PROFILES_ACTIVE=aws AWS_SECRET_ID=… ./gradlew bootRun
    - 예: `ProductRestControllerE2ETest`
 
 **테스트 설정 파일:**
-- `config/KotestProjectConfig.kt`: Kotest + Spring Extension 설정
+- `config/KotestUnitProjectConfig.kt` · `config/KotestIntegrationProjectConfig.kt` · `config/KotestE2eProjectConfig.kt`: Kotest 프로젝트 설정(소스셋별, 통합·e2e 는 Spring Extension)
 - `config/IntegrationTestConfiguration.kt`: 통합 테스트용 빈 설정 (인메모리 캐시 등)
 - `config/TestcontainersConfiguration.kt`: Testcontainers DB 설정
 - `config/E2ETestConfiguration.kt`: E2E 테스트용 빈 설정

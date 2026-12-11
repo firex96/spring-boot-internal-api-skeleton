@@ -203,6 +203,7 @@ This is a Spring Boot API skeleton project with a layered architecture designed 
    - Enums implement `StringEnum` interface with `val value: String`
    - Use `@JsonValue` on value property for JSON serialization
    - Use `AbstractStringEnumConverter` for JPA persistence
+   - For JDBC, register `StringEnumReadingConverterFactory` (read) and `StringEnumWritingConverter` (write) once in `jdbcCustomConversions()` — no per-enum converters
    - Use `StringEnumUtil.fromValue()` for conversion
 
 8. **External API Client Pattern**

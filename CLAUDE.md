@@ -4,6 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Build and Development Commands
 
+CI(`.github/workflows/ci.yml`)에서 외부 액션은 공식 릴리스의 전체 커밋 SHA로 고정하고 버전을 주석에 적는다.
+
 ### Build
 ```bash
 # Build the project

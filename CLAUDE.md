@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Build and Development Commands
 
-Gradle 버전과 배포 ZIP의 SHA-256은 `gradle/wrapper/gradle-wrapper.properties`에서 관리한다. 현재 버전은 Kotlin 2.3.21의 [공식 완전 지원 범위](https://kotlinlang.org/docs/gradle-configure-project.html)를 넘으므로 변경 시 빌드와 통합 테스트를 다시 확인한다.
+Gradle 버전과 배포 ZIP의 SHA-256은 `gradle/wrapper/gradle-wrapper.properties`에서 관리한다. Gradle 9.9.4는 Kotlin 2.5.0의 [공식 완전 지원 범위](https://kotlinlang.org/docs/gradle-configure-project.html)(Gradle 9.8.1까지)를 넘으므로 변경 시 빌드와 통합 테스트를 다시 확인한다.
 
 CI(`.github/workflows/ci.yml`)에서 외부 액션은 공식 릴리스의 전체 커밋 SHA로 고정하고 버전을 주석에 적는다.
 
@@ -147,7 +147,7 @@ This is a Spring Boot API skeleton project with a layered architecture designed 
 
 6. **Secret Source Profiles**: Secrets are referenced only as kebab-case logical keys (`${db-writer-password}`). Environment variables or the `aws` (Secrets Manager) · `azure` (Key Vault) · `gcp` (Secret Manager) profile fill them. All three cloud starters are `runtimeOnly` and disabled in the base `application.yml`.
 
-7. **Virtual Threads**: Enabled Java 21 virtual threads for better concurrency handling.
+7. **Virtual Threads**: Enabled Java 25 virtual threads for better concurrency handling.
 
 ### Naming Conventions
 
